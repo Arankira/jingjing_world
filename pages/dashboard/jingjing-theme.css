@@ -1,0 +1,200 @@
+/* ==========================================================================
+   鲸鲸插件统一主题 · jingjing-theme.css
+   --------------------------------------------------------------------------
+   一套变量、一处修改：11 个鲸鲸插件的页面都从这里取色。
+
+   默认浅色「纸感」，跟随系统深色偏好时自动切到「深色玻璃」。
+   页面自己的 CSS 只需把本地变量接过来，例如：
+     :root{ --bg:var(--jj-bg); --fg:var(--jj-fg); }
+   页面若在 <html> 上写 data-theme="dark|light"，会覆盖系统偏好。
+
+   调色只改这里，11 个插件一起变。
+   ========================================================================== */
+
+/* ---------------- 浅色（默认） ---------------- */
+:root {
+  /* 品牌强调 */
+  --jj-accent: #3d74e6;
+  --jj-accent-2: #7a5cf0;
+  --jj-cyan: #0e9fb8;
+  --jj-ok: #17a06f;
+  --jj-warn: #b7791f;
+  --jj-bad: #d33b4c;
+
+  /* 底色与卡片 */
+  --jj-bg: #f4f7fd;
+  --jj-bg-2: #eef2fa;
+  --jj-panel: rgba(255, 255, 255, 0.82);
+  --jj-panel-2: rgba(255, 255, 255, 0.94);
+  --jj-panel-solid: #ffffff;
+  --jj-line: rgba(40, 70, 120, 0.14);
+  --jj-line-strong: rgba(40, 70, 120, 0.24);
+
+  /* 文字 */
+  --jj-fg: #182233;
+  --jj-fg-strong: #0f1726;
+  --jj-muted: #5f6f85;
+
+  /* 形状与排版 */
+  --jj-radius: 16px;
+  --jj-radius-sm: 10px;
+  --jj-radius-pill: 999px;
+  --jj-font: "Noto Sans SC", "MiSans", "HarmonyOS Sans SC",
+             "Microsoft YaHei UI", "Microsoft YaHei",
+             system-ui, -apple-system, "Segoe UI", sans-serif;
+  --jj-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  --jj-shadow: 0 10px 30px rgba(38, 51, 80, 0.10);
+  --jj-shadow-sm: 0 4px 14px rgba(38, 51, 80, 0.06);
+
+  /* 页面背景（统一的柔和光） */
+  --jj-page-bg:
+    radial-gradient(900px 420px at 12% -8%, rgba(61, 116, 230, 0.10), transparent 60%),
+    radial-gradient(760px 380px at 88% 6%, rgba(122, 92, 240, 0.09), transparent 62%),
+    radial-gradient(700px 460px at 60% 100%, rgba(23, 160, 111, 0.07), transparent 66%),
+    var(--jj-bg);
+
+  --jj-aurora: var(--jj-page-bg);
+
+  color-scheme: light;
+}
+
+/* ---------------- 深色（系统偏好或 data-theme="dark"） ---------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --jj-accent: #6ea8ff;
+    --jj-accent-2: #a98bff;
+    --jj-cyan: #6fd6ff;
+    --jj-ok: #4fd1a5;
+    --jj-warn: #ffd166;
+    --jj-bad: #ff7b8a;
+
+    --jj-bg: #070b16;
+    --jj-bg-2: #0a1220;
+    --jj-panel: rgba(16, 24, 44, 0.78);
+    --jj-panel-2: rgba(20, 30, 52, 0.86);
+    --jj-panel-solid: #0e1526;
+    --jj-line: rgba(120, 160, 220, 0.18);
+    --jj-line-strong: rgba(120, 160, 220, 0.34);
+
+    --jj-fg: #dce8f8;
+    --jj-fg-strong: #f2f7ff;
+    --jj-muted: #8fa4bf;
+
+    --jj-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --jj-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.22);
+
+    --jj-page-bg:
+      radial-gradient(900px 420px at 12% -8%, rgba(110, 168, 255, 0.20), transparent 60%),
+      radial-gradient(760px 380px at 88% 6%, rgba(169, 139, 255, 0.18), transparent 62%),
+      radial-gradient(700px 460px at 60% 100%, rgba(79, 209, 165, 0.12), transparent 66%),
+      var(--jj-bg);
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --jj-accent: #6ea8ff;
+  --jj-accent-2: #a98bff;
+  --jj-cyan: #6fd6ff;
+  --jj-ok: #4fd1a5;
+  --jj-warn: #ffd166;
+  --jj-bad: #ff7b8a;
+  --jj-bg: #070b16;
+  --jj-bg-2: #0a1220;
+  --jj-panel: rgba(16, 24, 44, 0.78);
+  --jj-panel-2: rgba(20, 30, 52, 0.86);
+  --jj-panel-solid: #0e1526;
+  --jj-line: rgba(120, 160, 220, 0.18);
+  --jj-line-strong: rgba(120, 160, 220, 0.34);
+  --jj-fg: #dce8f8;
+  --jj-fg-strong: #f2f7ff;
+  --jj-muted: #8fa4bf;
+  --jj-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --jj-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.22);
+  --jj-page-bg:
+    radial-gradient(900px 420px at 12% -8%, rgba(110, 168, 255, 0.20), transparent 60%),
+    radial-gradient(760px 380px at 88% 6%, rgba(169, 139, 255, 0.18), transparent 62%),
+    radial-gradient(700px 460px at 60% 100%, rgba(79, 209, 165, 0.12), transparent 66%),
+    var(--jj-bg);
+  color-scheme: dark;
+}
+
+/* ---- 共享基础层 ---- */
+html { background: var(--jj-bg); }
+
+body {
+  font-family: var(--jj-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: rgba(61, 116, 230, 0.22); }
+
+:where(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid rgba(61, 116, 230, 0.55);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(95, 111, 133, 0.35) transparent;
+}
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: rgba(95, 111, 133, 0.28);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover { background: rgba(95, 111, 133, 0.45); background-clip: content-box; }
+
+/* ---- 通用小件 ---- */
+.jj-card {
+  background: var(--jj-panel);
+  border: 1px solid var(--jj-line);
+  border-radius: var(--jj-radius);
+  box-shadow: var(--jj-shadow-sm);
+  backdrop-filter: blur(12px);
+}
+
+.jj-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--jj-radius-pill);
+  border: 1px solid var(--jj-line);
+  color: var(--jj-muted);
+  font-size: 12px;
+}
+
+.jj-btn {
+  cursor: pointer;
+  padding: 7px 14px;
+  border-radius: var(--jj-radius-sm);
+  border: 1px solid var(--jj-line);
+  background: var(--jj-panel-2);
+  color: var(--jj-fg);
+  font: inherit;
+  font-size: 13px;
+  transition: border-color .16s, box-shadow .16s, background .16s;
+}
+.jj-btn:hover {
+  border-color: var(--jj-line-strong);
+  box-shadow: 0 0 0 3px rgba(61, 116, 230, 0.12);
+}
+.jj-btn-primary {
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--jj-accent), var(--jj-accent-2));
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

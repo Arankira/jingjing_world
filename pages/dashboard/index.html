@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+
+  <link rel="stylesheet" href="./jingjing-theme.css" /><meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>鲸鲸世界</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="aurora"></div>
+<header class="top">
+  <div class="brand"><span class="logo">🐋</span><div><h1>鲸鲸世界</h1><p>她自己的家：计划、日记、我是谁</p></div></div>
+  <div class="head-actions"><span id="head-chip" class="chip">v1.0.0</span><button id="btn-refresh">刷新</button></div>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-tab="home">🏠 概览</button>
+  <button class="tab" data-tab="diary">📔 日记</button>
+  <button class="tab" data-tab="music">🎧 听过</button>
+      <button class="tab" data-tab="find">🔎 翻旧账</button>
+  <button class="tab" data-tab="settings">⚙️ 设置</button>
+</nav>
+
+<section class="tabpage active" data-page="home">
+  <div class="panel"><div class="panel-head"><h2>此刻</h2></div><div id="mood-box" class="muted">读取中…</div></div>
+  <div class="panel" id="unread-card"><div class="panel-head"><h2>别的动静</h2><button id="btn-unread-seen" class="mini">都看过了</button></div>
+  <div class="row"><span id="unread-num" class="big">—</span><span class="muted">条没看的消息（只报数量，她想知道细节会自己用 world_find 翻）</span></div>
+</div>
+
+<div class="panel"><div class="panel-head"><h2>接下来的计划</h2><button id="btn-plan-save" class="mini">保存</button></div>
+    <textarea id="plan-text" rows="3" placeholder="她想做什么？比如：先把开题写完，再去打两把游戏"></textarea></div>
+  <div class="panel"><div class="panel-head"><h2>我是谁</h2><button id="btn-self-save" class="mini">保存</button></div>
+    <textarea id="self-text" rows="6" placeholder="她写给自己的自述"></textarea></div>
+  <div class="panel"><div class="panel-head"><h2>心情值（她自己写的）</h2></div><pre id="mood-text" class="pre">—</pre></div>
+</section>
+
+<section class="tabpage" data-page="music">
+  <div class="panel" id="music-card">
+    <div class="panel-head"><h2>听过的歌</h2><button id="btn-music-refresh" class="mini">刷新</button></div>
+    <div class="chips" id="music-period">
+      <button class="chip seg active" data-period="week">本周</button>
+      <button class="chip seg" data-period="month">本月</button>
+      <button class="chip seg" data-period="all">全部</button>
+    </div>
+    <div id="music-summary" class="muted">读取中…</div>
+    <div id="music-days" class="music-list"></div>
+    <div id="music-moods" class="chips"></div>
+    <div id="music-list" class="music-list"></div>
+  </div>
+</section>
+
+<section class="tabpage" data-page="diary">
+  <div class="panel"><div class="panel-head"><h2>日记</h2><span class="muted" id="diary-count"></span></div>
+    <div class="row"><select id="diary-select" class="grow"></select><button id="btn-diary-load" class="mini">读这篇</button></div>
+    <pre id="diary-text" class="pre tall">点「读这篇」加载</pre></div>
+</section>
+
+<section class="tabpage" data-page="find">
+  <div class="panel"><div class="panel-head"><h2>按原话翻</h2></div>
+    <div class="row"><input id="find-q" class="grow" placeholder="一个词，比如 白开水 / 开题 / 游戏" /><button id="btn-find" class="mini">找</button></div>
+    <div id="find-out" class="muted">在过去的对话和日记里找原文</div></div>
+</section>
+
+<section class="tabpage" data-page="settings">
+  <div class="panel"><div class="panel-head"><h2>设置</h2><button id="btn-cfg-save" class="mini">保存</button></div>
+    <div id="cfg-grid" class="cfg-grid"></div><div id="cfg-result" class="muted"></div></div>
+  <div class="panel"><div class="panel-head"><h2>自检</h2></div><pre id="diag-box" class="pre">—</pre></div>
+</section>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js?v=1.0.5"></script>
+</body>
+</html>

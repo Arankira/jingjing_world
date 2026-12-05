@@ -1,0 +1,57 @@
+{
+  "enable": {
+    "type": "bool",
+    "default": true,
+    "description": "总开关"
+  },
+  "inject_enabled": {
+    "type": "bool",
+    "default": true,
+    "description": "每轮把「世界」注入系统提示词"
+  },
+  "inject_chars": {
+    "type": "int",
+    "default": 900,
+    "description": "世界注入的最大字数"
+  },
+  "recent_turns": {
+    "type": "int",
+    "default": 6,
+    "description": "注入最近几轮原文"
+  },
+  "turn_chars": {
+    "type": "int",
+    "default": 90,
+    "description": "每轮原文截断字数"
+  },
+  "diary_day": {
+    "type": "bool",
+    "default": true,
+    "description": "注入最近一篇日记"
+  },
+  "review_hour": {
+    "type": "int",
+    "default": 23,
+    "description": "每天几点写日记（0-23），-1 关闭"
+  },
+  "self_max_chars": {
+    "type": "int",
+    "default": 400,
+    "description": "「我是谁」注入上限"
+  },
+  "master_only_write": {
+    "type": "bool",
+    "default": true,
+    "description": "只有主人能改计划/我是谁"
+  },
+  "master_ids": {
+    "type": "string",
+    "default": "",
+    "description": "主人 QQ 号（逗号分隔）；留空则兼容 master_aware 插件的配置"
+  },
+  "legacy_diary_dir": {
+    "type": "string",
+    "default": "",
+    "description": "旧日记目录（可选）：启动时把里面的 *.md 复制进世界日记"
+  }
+}
