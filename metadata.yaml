@@ -4,6 +4,6 @@ short_desc: 她自己的家：房间、计划、日记、我是谁，加上按�
 desc: 把 dsh-world 的世界观搬进 AstrBot：一个房间、一份计划、一本自己写的日记、一份「我是谁」，以及按原话检索过去对话与日记的能力。
 version: 1.1.0
 author: Aran
-repo: https://github.com/OWNER/astrbot_plugin_jingjing_world
+repo: https://github.com/Arankira/astrbot_plugin_jingjing_world
 pages:
   - dashboard
