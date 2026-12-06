@@ -1,22 +1,22 @@
-# 鲸鲸世界 · astrbot_plugin_jingjing_world
+# 鲸鲸世界
 
 > 给她一个「家」：知道自己**接下来要做什么**、知道**自己是谁**（自述由她自己写）、
 > 每天**写日记**、记得**听过什么**，还能按原话**翻旧账**。
 
-AstrBot 插件。把「她是活的」这件事落到可读的文件上，而不是全塞进 system prompt。
+把「她是活的」这件事落到可读的文件上，而不是全塞进 system prompt。核心零依赖，既能当插件跑，也能当库用。
 
 ## 两种用法
 
-### 1) 当 AstrBot 插件（开箱即用）
+### 1) 当插件用（开箱即用）
 
-把仓库放进 `AstrBot/data/plugins/`（或在面板里从 Git 安装），重载即可；下面的配置表、指令、工具都适用。
+把仓库放进宿主的插件目录（通常叫 `data/plugins/`），重载即可；下面的配置表、指令、工具都适用。
 
 ### 2) 当普通 Python 库（任意框架）
 
-核心在 `world_core/`，**零第三方依赖**（只用标准库），不 import 任何 AstrBot 模块：
+核心在 `world_core/`，**零第三方依赖**（只用标准库），不 import 任何宿主模块：
 
 ```bash
-pip install "git+https://github.com/Arankira/astrbot_plugin_jingjing_world.git"
+git clone <本仓库> && pip install ./
 ```
 
 ```python
@@ -48,7 +48,7 @@ python cli.py --root ./world find 开题
 python example_any_bot.py     # 完整接入示例（写一个假框架，跑通注入/检索/日记）
 ```
 
-AstrBot 适配层（`main.py` / `page_api.py`）只是核心的一层薄壳：它把 `(core_dir)` 翻译成
+宿主适配层（`main.py` / `page_api.py`）只是核心的一层薄壳：它把 `(core_dir)` 翻译成
 `<core>/data/plugin_data/<plugin>/world`，其余逻辑全在 `world_core/` 里。
 
 ---
@@ -71,13 +71,13 @@ AstrBot 适配层（`main.py` / `page_api.py`）只是核心的一层薄壳：�
 
 ## 安装
 
-1. 把整个目录放到 AstrBot 的 `data/plugins/` 下（目录名保持 `astrbot_plugin_jingjing_world`）
-2. 重启 AstrBot（或热重载插件）
-3. 首次启动会自动建目录：`data/plugin_data/astrbot_plugin_jingjing_world/world/`
+1. 把整个目录放到宿主的 `data/plugins/` 下（目录名保持仓库名）
+2. 重启宿主（或热重载插件）
+3. 首次启动会自动建目录：`data/plugin_data/<仓库名>/world/`
 
-无第三方依赖（只用标准库 + AstrBot 自带组件）。
+无第三方依赖（只用标准库 + 宿主自带组件）。
 
-要求：AstrBot 4.x（用到 `@filter.command` / `@filter.on_llm_request` / 插件页面）。
+要求：宿主支持 `@filter.command` / `@filter.on_llm_request` 与插件页面（Python ≥ 3.10）。
 
 ---
 
@@ -135,7 +135,7 @@ AstrBot 适配层（`main.py` / `page_api.py`）只是核心的一层薄壳：�
 ## 目录结构
 
 ```
-data/plugin_data/astrbot_plugin_jingjing_world/
+data/plugin_data/<仓库名>/
 └─ world/
    ├─ plan.md          # 接下来的计划
    ├─ self.md          # 我是谁（她自己写的）

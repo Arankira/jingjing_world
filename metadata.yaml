@@ -1,7 +1,7 @@
 name: astrbot_plugin_jingjing_world
 display_name: 鲸鲸世界
 short_desc: 她自己的家：房间、计划、日记、我是谁，加上按原话翻旧账的记忆
-desc: 把 dsh-world 的世界观搬进 AstrBot：一个房间、一份计划、一本自己写的日记、一份「我是谁」，以及按原话检索过去对话与日记的能力。
+desc: 给她一个家：一个房间、一份计划、一本自己写的日记、一份「我是谁」，以及按原话检索过去对话与日记的能力。
 version: 1.1.0
 author: Aran
 repo: https://github.com/Arankira/astrbot_plugin_jingjing_world

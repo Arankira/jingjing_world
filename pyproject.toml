@@ -21,7 +21,7 @@ classifiers = [
 Homepage = "https://github.com/Arankira/astrbot_plugin_jingjing_world"
 
 [tool.setuptools]
-# 只打包框架无关核心；AstrBot 适配层（main.py 等）不随 pip 分发
+# 只打包框架无关核心；宿主适配层（main.py 等）不随 pip 分发
 packages = ["world_core"]
 
 [tool.setuptools.package-data]
