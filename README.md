@@ -5,6 +5,52 @@
 
 AstrBot 插件。把「她是活的」这件事落到可读的文件上，而不是全塞进 system prompt。
 
+## 两种用法
+
+### 1) 当 AstrBot 插件（开箱即用）
+
+把仓库放进 `AstrBot/data/plugins/`（或在面板里从 Git 安装），重载即可；下面的配置表、指令、工具都适用。
+
+### 2) 当普通 Python 库（任意框架）
+
+核心在 `world_core/`，**零第三方依赖**（只用标准库），不 import 任何 AstrBot 模块：
+
+```bash
+pip install "git+https://github.com/Arankira/astrbot_plugin_jingjing_world.git"
+```
+
+```python
+from world_core import WorldStore
+
+ws = WorldStore("/srv/mybot/world")        # 你的数据目录
+ws.set_plan("先把论文开题写完，再去打两把游戏")
+ws.write_diary("# 今天\n\n他问我今天想干嘛。")
+
+block = ws.prompt_block(source=lambda umo: my_history(umo), umo="guild:1")
+# block 直接拼到 system prompt 末尾即可（默认 ≤900 字）
+```
+
+接入任何框架只需要实现四个动作：
+
+| 动作 | 怎么做 |
+|---|---|
+| 注入 | 每轮把 `ws.prompt_block(source=取历史函数, umo=会话ID)` 拼进 system |
+| 记回复 | 你自己的消息表里存一份（或让 `source` 返回它） |
+| 翻旧账 | `ws.search_transcripts("关键词", source=取历史函数)`；有 sqlite 也可以 `WorldStore(..., db_path=...)` |
+| 日记/计划 | 指令或定时任务里调 `write_diary()` / `set_plan()` / `write_auto_diary()` |
+
+命令行 demo（不需要任何框架）：
+
+```bash
+python cli.py --root ./world plan --set "先写开题"
+python cli.py --root ./world diary --write "# 今天..."
+python cli.py --root ./world find 开题
+python example_any_bot.py     # 完整接入示例（写一个假框架，跑通注入/检索/日记）
+```
+
+AstrBot 适配层（`main.py` / `page_api.py`）只是核心的一层薄壳：它把 `(core_dir)` 翻译成
+`<core>/data/plugin_data/<plugin>/world`，其余逻辑全在 `world_core/` 里。
+
 ---
 
 ## 能做什么

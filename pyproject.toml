@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jingjing-world-core"
+version = "1.1.0"
+description = "给她一个家：计划 / 自述 / 日记 / 听过什么 / 按原话翻旧账（框架无关核心，零依赖）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Aran" }]
+keywords = ["chatbot", "memory", "diary", "persona", "llm", "agent"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/Arankira/astrbot_plugin_jingjing_world"
+
+[tool.setuptools]
+# 只打包框架无关核心；AstrBot 适配层（main.py 等）不随 pip 分发
+packages = ["world_core"]
+
+[tool.setuptools.package-data]
+world_core = ["py.typed"]
