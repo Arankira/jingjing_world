@@ -1,6 +1,25 @@
-﻿__pycache__/
+# python
+__pycache__/
 *.py[cod]
 *.log
+
+# 运行期数据（绝对不能进仓库：日记/计划/自述/听过什么/记忆游标/训练素材）
+data/
+world/
+plugin_data/
+*.jsonl
+*.db
+*.sqlite
+*.sqlite3
+style_refs.json
+last_candidates.json
+stats.json
+replies.jsonl
+tasks.json
+
+# 备份与本地环境
+*.bak
+*.bak-*
 .venv/
 venv/
 .DS_Store
